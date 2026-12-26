@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node -e \"fs.copyFileSync('dist/index.html','走线板.html')\"",
+    "build": "tsc --noEmit && vite build && node -e \"fs.copyFileSync('dist/src/ui/index.html','走线板.html')\"",
     "test": "vitest run",
     "coupon": "node scripts/make-coupon.ts",
     "board": "node scripts/board.ts",

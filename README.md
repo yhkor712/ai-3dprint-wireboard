@@ -1,12 +1,17 @@
 # 走线板 · ai-3dprint-wireboard
 
+> ### ▶ [打开走线板](https://yhkor712.github.io/ai-3dprint-wireboard/%E8%B5%B0%E7%BA%BF%E6%9D%BF.html)
+> 用 Chrome 或 Edge 打开，再选一个文件夹就能开始，不用安装。项目只存在你自己的电脑里，不会上传。
+>
+> 也可以下载：点 [走线板.html](走线板.html)，按右上角的下载图标，下载后双击打开，没有网络也能用。
+
 和 AI 一起做 3D 打印走线板：在网页里摆模组、接脚位，程序自动走线并输出 STL；接法检查和修改可以直接跟 AI 说。
 
 Design 3D-printed wiring boards with AI: place modules in the browser, auto-route the wires, export STL, and let an AI assistant check and edit the wiring. (UI and docs are in Chinese.)
 
 印出来的是一块底板加几层走线槽：现成模组卡在正面，电线走在背面的槽里，手工焊接。不是电路板，也不做外壳。
 
-**使用**：下载 `走线板.html`，用 Chrome 或 Edge 打开，选一个文件夹（一个文件夹就是一个项目）。不用安装，也不用开服务器。
+**一个文件夹就是一个项目**：每块板子新建一个文件夹，存档和 STL 都会放在里面。想先看看成品，可以选 `项目/灯带控制`。
 
 **要 AI 帮忙**：用 Claude Code 之类的工具打开这个文件夹，跟它说要改什么。网页开着时会自动更新。
 
@@ -56,7 +61,7 @@ export PATH=$HOME/.local/node/bin:$PATH   # Node 不在 PATH 里
 npm install        # 只有 node_modules 不见时才要
 npx vitest run     # 约 40 秒
 npm run build      # 检查类型、打包，更新 走线板.html
-npm run dev        # http://localhost:5173
+npm run dev        # http://localhost:5173/src/ui/index.html
 ```
 
 ## 授权

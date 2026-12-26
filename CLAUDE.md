@@ -75,5 +75,5 @@
 ## 改程序时
 
 `src/core/` 是计算，`src/ui/` 是网页，`src/storage/` 是读写文件夹，`tests/` 是测试。改完跑 `npx vitest run` 和 `npm run build`（会更新 `走线板.html`）。
-要在浏览器里试：选文件夹的窗口没办法自动按，内建浏览器甚至没有这个功能（会显示「请用 Chrome 或 Edge 打开」）。做法是开 `npm run dev`，在网页里执行：把 `window.showDirectoryPicker` 换成返回 `navigator.storage.getDirectory()` 里的一个文件夹（先放进项目副本），换掉 `#root`，再 `import("/src/ui/main.tsx?again=1")` 重开画面。试完把那个文件夹删掉，不要用使用者的真实文件夹测试。
+要在浏览器里试：选文件夹的窗口没办法自动按，内建浏览器甚至没有这个功能（会显示「请用 Chrome 或 Edge 打开」）。做法是开 `npm run dev`，打开 `http://localhost:5173/src/ui/index.html`（最外层没有 `index.html`，直接开根目录会找不到），在网页里执行：把 `window.showDirectoryPicker` 换成返回 `navigator.storage.getDirectory()` 里的一个文件夹（先放进项目副本），换掉 `#root`，再 `import("/src/ui/main.tsx?again=1")` 重开画面。试完把那个文件夹删掉，不要用使用者的真实文件夹测试。
 画面要简单：一块板、少字、用图标；问题只圈出位置并附建议，不列一堆警告。
