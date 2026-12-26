@@ -58,3 +58,7 @@ npx vitest run     # 约 40 秒
 npm run build      # 检查类型、打包，更新 走线板.html
 npm run dev        # http://localhost:5173
 ```
+
+## 授权
+
+[MIT](LICENSE)，可以自由使用、修改和分享，不提供任何保证。`走线板.html` 里打包的程序库见 [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt)。
