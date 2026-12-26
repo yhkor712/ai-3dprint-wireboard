@@ -1,0 +1,120 @@
+{
+  "name": "DC-DC MP1584",
+  "measured": false,
+  "size": [
+    22,
+    17
+  ],
+  "pcb": 1.6,
+  "rows": [
+    {
+      "at": [
+        -9.7,
+        -7.2
+      ],
+      "dir": "x",
+      "pitch": 2.54,
+      "kind": "pad",
+      "pins": [
+        {
+          "name": "IN+",
+          "type": "power",
+          "use": "输入正极",
+          "range": [
+            4.5,
+            28
+          ],
+          "must": true
+        }
+      ]
+    },
+    {
+      "at": [
+        -9.7,
+        7.2
+      ],
+      "dir": "x",
+      "pitch": 2.54,
+      "kind": "pad",
+      "pins": [
+        {
+          "name": "IN-",
+          "type": "ground",
+          "use": "输入负极",
+          "must": true
+        }
+      ]
+    },
+    {
+      "at": [
+        9.7,
+        -7.2
+      ],
+      "dir": "x",
+      "pitch": 2.54,
+      "kind": "pad",
+      "pins": [
+        {
+          "name": "OUT+",
+          "type": "power",
+          "use": "输出正极，电压由旋钮决定",
+          "source": true,
+          "maxAmps": 2,
+          "must": true
+        }
+      ]
+    },
+    {
+      "at": [
+        9.7,
+        7.2
+      ],
+      "dir": "x",
+      "pitch": 2.54,
+      "kind": "pad",
+      "pins": [
+        {
+          "name": "OUT-",
+          "type": "ground",
+          "use": "输出负极",
+          "source": true,
+          "must": true
+        }
+      ]
+    }
+  ],
+  "about": "降压模组，把较高的直流电压降成较低的，输出用板上旋钮调",
+  "common": [
+    [
+      "IN-",
+      "OUT-"
+    ]
+  ],
+  "notes": [
+    "接负载之前先通电，量着输出把旋钮调到要的电压，再接后面的模组",
+    "只能降压，输出要比输入低",
+    "有旋钮的那一边是正极（IN+、OUT+），另一边是负极；不同批次可能不一样，焊之前对着印字确认"
+  ],
+  "sources": [
+    "https://components101.com/modules/mini-mp1584-dc-dc-3a-adjustable-buck-module",
+    "https://protosupplies.com/product/mp1584-mini-adjustable-dc-dc-step-down-module/"
+  ],
+  "unsure": [
+    "IN- 和 OUT- 在模组里相通：这类降压模组通常如此，资料没有写明，用电表量一下就知道",
+    "3 A 是最大值，长时间能给多少没有查到，设计时按 2 A 以内",
+    "输入接反有没有保护没有查到，当作没有",
+    "外框 22 × 17 mm 和针脚位置：还没用卡尺量",
+    "效率按 80% 估，用来算输入电流"
+  ],
+  "flow": {
+    "in": [
+      "IN+",
+      "IN-"
+    ],
+    "out": [
+      "OUT+",
+      "OUT-"
+    ],
+    "efficiency": 0.8
+  }
+}

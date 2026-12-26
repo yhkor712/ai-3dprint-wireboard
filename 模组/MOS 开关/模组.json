@@ -1,0 +1,117 @@
+{
+  "name": "MOS 开关",
+  "measured": false,
+  "size": [
+    34,
+    17
+  ],
+  "pcb": 1.6,
+  "rows": [
+    {
+      "at": [
+        -14.5,
+        -1.27
+      ],
+      "dir": "y",
+      "pitch": 2.54,
+      "kind": "pad",
+      "pins": [
+        {
+          "name": "SGND",
+          "type": "ground",
+          "use": "信号地，模组里已经和 VIN- 相通，共地时可以不接"
+        },
+        {
+          "name": "SIG",
+          "type": "signal",
+          "use": "控制输入，高电平导通",
+          "range": [
+            3.3,
+            20
+          ],
+          "must": true
+        }
+      ]
+    },
+    {
+      "at": [
+        14.5,
+        -6
+      ],
+      "dir": "y",
+      "pitch": 4,
+      "kind": "pad",
+      "pins": [
+        {
+          "name": "OUT-",
+          "type": "ground",
+          "use": "负载负极，被开关的那一端",
+          "source": true,
+          "apart": [
+            "VIN-",
+            "SGND"
+          ],
+          "must": true
+        },
+        {
+          "name": "OUT+",
+          "type": "power",
+          "use": "负载正极",
+          "source": true,
+          "must": true
+        },
+        {
+          "name": "VIN-",
+          "type": "ground",
+          "use": "负载电源负极",
+          "must": true
+        },
+        {
+          "name": "VIN+",
+          "type": "power",
+          "use": "负载电源正极",
+          "range": [
+            5,
+            36
+          ],
+          "must": true
+        }
+      ]
+    }
+  ],
+  "about": "用小信号开关大电流的直流负载，也能调光调速",
+  "common": [
+    [
+      "VIN-",
+      "SGND"
+    ]
+  ],
+  "notes": [
+    "开关的是负极：OUT- 不是地，接到地负载就会一直开着",
+    "SGND 和 VIN- 在模组里已经相通",
+    "用 3.3 V 信号推动时，负载电流最好在 10 A 以内",
+    "接电机、继电器、电磁阀这类负载时，要另外加续流二极管",
+    "没有反接保护"
+  ],
+  "sources": [
+    "https://protosupplies.com/product/high-power-dual-mosfet-switch-module/",
+    "https://electropeak.com/aod4184a-power-mosfet-pwm-switch"
+  ],
+  "unsure": [
+    "手上的是不是这一款（双 AOD4184，34 × 17 mm）：按外框和脚位名称推断",
+    "OUT+ 和 VIN+ 在模组里相通：没有查到明文",
+    "针脚位置：还没用卡尺量",
+    "主控开机时信号脚还没有输出，负载可能短暂动作：没有查到模组有没有下拉电阻"
+  ],
+  "flow": {
+    "in": [
+      "VIN+",
+      "VIN-"
+    ],
+    "out": [
+      "OUT+",
+      "OUT-"
+    ],
+    "volts": "same"
+  }
+}

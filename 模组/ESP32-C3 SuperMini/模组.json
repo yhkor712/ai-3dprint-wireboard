@@ -1,0 +1,211 @@
+{
+  "name": "ESP32-C3 SuperMini",
+  "measured": false,
+  "size": [
+    22.5,
+    18
+  ],
+  "pcb": 1.6,
+  "rows": [
+    {
+      "at": [
+        -8.89,
+        7.62
+      ],
+      "dir": "x",
+      "pitch": 2.54,
+      "kind": "header",
+      "pins": [
+        {
+          "name": "5V",
+          "type": "power",
+          "use": "供电输入",
+          "range": [
+            3.3,
+            6
+          ],
+          "amps": 0.5
+        },
+        {
+          "name": "GND",
+          "type": "ground",
+          "use": "地",
+          "amps": 0.5,
+          "must": true
+        },
+        {
+          "name": "3V3",
+          "type": "power",
+          "use": "板上稳压器输出，可供小模组",
+          "volts": 3.3,
+          "source": true,
+          "maxAmps": 0.5
+        },
+        {
+          "name": "4",
+          "type": "signal",
+          "use": "一般输入输出，可读模拟电压",
+          "drives": 3.3,
+          "range": [
+            2.5,
+            3.6
+          ]
+        },
+        {
+          "name": "3",
+          "type": "signal",
+          "use": "一般输入输出，可读模拟电压",
+          "drives": 3.3,
+          "range": [
+            2.5,
+            3.6
+          ]
+        },
+        {
+          "name": "2",
+          "type": "signal",
+          "use": "可读模拟电压",
+          "drives": 3.3,
+          "range": [
+            2.5,
+            3.6
+          ],
+          "avoid": "开机时会读这个脚，外面接的东西可能让它开不了机"
+        },
+        {
+          "name": "1",
+          "type": "signal",
+          "use": "一般输入输出，可读模拟电压",
+          "drives": 3.3,
+          "range": [
+            2.5,
+            3.6
+          ]
+        },
+        {
+          "name": "0",
+          "type": "signal",
+          "use": "一般输入输出，可读模拟电压",
+          "drives": 3.3,
+          "range": [
+            2.5,
+            3.6
+          ]
+        }
+      ]
+    },
+    {
+      "at": [
+        -8.89,
+        -7.62
+      ],
+      "dir": "x",
+      "pitch": 2.54,
+      "kind": "header",
+      "pins": [
+        {
+          "name": "5",
+          "type": "signal",
+          "use": "一般输入输出，可读模拟电压",
+          "drives": 3.3,
+          "range": [
+            2.5,
+            3.6
+          ]
+        },
+        {
+          "name": "6",
+          "type": "signal",
+          "use": "一般输入输出",
+          "drives": 3.3,
+          "range": [
+            2.5,
+            3.6
+          ]
+        },
+        {
+          "name": "7",
+          "type": "signal",
+          "use": "一般输入输出",
+          "drives": 3.3,
+          "range": [
+            2.5,
+            3.6
+          ]
+        },
+        {
+          "name": "8",
+          "type": "signal",
+          "use": "板上蓝色灯，低电平亮",
+          "drives": 3.3,
+          "range": [
+            2.5,
+            3.6
+          ],
+          "avoid": "开机时会读这个脚，而且接着板上的灯"
+        },
+        {
+          "name": "9",
+          "type": "signal",
+          "use": "板上 BOOT 键",
+          "drives": 3.3,
+          "range": [
+            2.5,
+            3.6
+          ],
+          "avoid": "开机时被拉低就会进入烧录模式"
+        },
+        {
+          "name": "10",
+          "type": "signal",
+          "use": "一般输入输出",
+          "drives": 3.3,
+          "range": [
+            2.5,
+            3.6
+          ]
+        },
+        {
+          "name": "20",
+          "type": "signal",
+          "use": "一般输入输出，默认串口接收",
+          "drives": 3.3,
+          "range": [
+            2.5,
+            3.6
+          ]
+        },
+        {
+          "name": "21",
+          "type": "signal",
+          "use": "一般输入输出，默认串口发送",
+          "drives": 3.3,
+          "range": [
+            2.5,
+            3.6
+          ]
+        }
+      ]
+    }
+  ],
+  "about": "主控板，有 Wi-Fi 和蓝牙，用 USB-C 烧录程序",
+  "notes": [
+    "5V 脚可以输入 3.3 到 6 V，也会输出 USB 的 5 V",
+    "外部供电时不要同时插 USB；要烧录就先断开外部电源",
+    "信号脚是 3.3 V"
+  ],
+  "sources": [
+    "https://randomnerdtutorials.com/getting-started-esp32-c3-super-mini"
+  ],
+  "unsure": [
+    "两排针脚的先后顺序：不同厂家不一样，要对照板上印的字",
+    "外框 22.5 × 18 mm：还没用卡尺量",
+    "信号脚不能接 5 V、高电平范围 2.5 到 3.6 V：按芯片一般规格填，没有打开规格书核对",
+    "耗电 0.5 A 是保守估计",
+    "USB-C 在 5V 脚和 5 脚那一端：常见的排法，要对照实物"
+  ],
+  "port": {
+    "side": "left",
+    "name": "USB-C"
+  }
+}

@@ -1,0 +1,785 @@
+{
+  "schema": 1,
+  "name": "灯带控制",
+  "size": [
+    90,
+    70
+  ],
+  "layers": 2,
+  "settings": {},
+  "wires": {
+    "26AWG": {
+      "od": 1.5,
+      "maxAmps": 1
+    },
+    "22AWG": {
+      "od": 1.7,
+      "maxAmps": 3
+    },
+    "20AWG": {
+      "od": 1.8,
+      "maxAmps": 5
+    },
+    "18AWG": {
+      "od": 2.3,
+      "maxAmps": 8
+    }
+  },
+  "modules": {
+    "ESP32-C3 SuperMini": {
+      "name": "ESP32-C3 SuperMini",
+      "measured": false,
+      "size": [
+        22.5,
+        18
+      ],
+      "pcb": 1.6,
+      "rows": [
+        {
+          "at": [
+            -8.89,
+            7.62
+          ],
+          "dir": "x",
+          "pitch": 2.54,
+          "kind": "header",
+          "pins": [
+            {
+              "name": "5V",
+              "type": "power",
+              "use": "供电输入",
+              "range": [
+                3.3,
+                6
+              ],
+              "amps": 0.5
+            },
+            {
+              "name": "GND",
+              "type": "ground",
+              "use": "地",
+              "amps": 0.5,
+              "must": true
+            },
+            {
+              "name": "3V3",
+              "type": "power",
+              "use": "板上稳压器输出，可供小模组",
+              "volts": 3.3,
+              "source": true,
+              "maxAmps": 0.5
+            },
+            {
+              "name": "4",
+              "type": "signal",
+              "use": "一般输入输出，可读模拟电压",
+              "drives": 3.3,
+              "range": [
+                2.5,
+                3.6
+              ]
+            },
+            {
+              "name": "3",
+              "type": "signal",
+              "use": "一般输入输出，可读模拟电压",
+              "drives": 3.3,
+              "range": [
+                2.5,
+                3.6
+              ]
+            },
+            {
+              "name": "2",
+              "type": "signal",
+              "use": "可读模拟电压",
+              "drives": 3.3,
+              "range": [
+                2.5,
+                3.6
+              ],
+              "avoid": "开机时会读这个脚，外面接的东西可能让它开不了机"
+            },
+            {
+              "name": "1",
+              "type": "signal",
+              "use": "一般输入输出，可读模拟电压",
+              "drives": 3.3,
+              "range": [
+                2.5,
+                3.6
+              ]
+            },
+            {
+              "name": "0",
+              "type": "signal",
+              "use": "一般输入输出，可读模拟电压",
+              "drives": 3.3,
+              "range": [
+                2.5,
+                3.6
+              ]
+            }
+          ]
+        },
+        {
+          "at": [
+            -8.89,
+            -7.62
+          ],
+          "dir": "x",
+          "pitch": 2.54,
+          "kind": "header",
+          "pins": [
+            {
+              "name": "5",
+              "type": "signal",
+              "use": "一般输入输出，可读模拟电压",
+              "drives": 3.3,
+              "range": [
+                2.5,
+                3.6
+              ]
+            },
+            {
+              "name": "6",
+              "type": "signal",
+              "use": "一般输入输出",
+              "drives": 3.3,
+              "range": [
+                2.5,
+                3.6
+              ]
+            },
+            {
+              "name": "7",
+              "type": "signal",
+              "use": "一般输入输出",
+              "drives": 3.3,
+              "range": [
+                2.5,
+                3.6
+              ]
+            },
+            {
+              "name": "8",
+              "type": "signal",
+              "use": "板上蓝色灯，低电平亮",
+              "drives": 3.3,
+              "range": [
+                2.5,
+                3.6
+              ],
+              "avoid": "开机时会读这个脚，而且接着板上的灯"
+            },
+            {
+              "name": "9",
+              "type": "signal",
+              "use": "板上 BOOT 键",
+              "drives": 3.3,
+              "range": [
+                2.5,
+                3.6
+              ],
+              "avoid": "开机时被拉低就会进入烧录模式"
+            },
+            {
+              "name": "10",
+              "type": "signal",
+              "use": "一般输入输出",
+              "drives": 3.3,
+              "range": [
+                2.5,
+                3.6
+              ]
+            },
+            {
+              "name": "20",
+              "type": "signal",
+              "use": "一般输入输出，默认串口接收",
+              "drives": 3.3,
+              "range": [
+                2.5,
+                3.6
+              ]
+            },
+            {
+              "name": "21",
+              "type": "signal",
+              "use": "一般输入输出，默认串口发送",
+              "drives": 3.3,
+              "range": [
+                2.5,
+                3.6
+              ]
+            }
+          ]
+        }
+      ],
+      "about": "主控板，有 Wi-Fi 和蓝牙，用 USB-C 烧录程序",
+      "notes": [
+        "5V 脚可以输入 3.3 到 6 V，也会输出 USB 的 5 V",
+        "外部供电时不要同时插 USB；要烧录就先断开外部电源",
+        "信号脚是 3.3 V"
+      ],
+      "sources": [
+        "https://randomnerdtutorials.com/getting-started-esp32-c3-super-mini"
+      ],
+      "unsure": [
+        "两排针脚的先后顺序：不同厂家不一样，要对照板上印的字",
+        "外框 22.5 × 18 mm：还没用卡尺量",
+        "信号脚不能接 5 V、高电平范围 2.5 到 3.6 V：按芯片一般规格填，没有打开规格书核对",
+        "耗电 0.5 A 是保守估计",
+        "USB-C 在 5V 脚和 5 脚那一端：常见的排法，要对照实物"
+      ],
+      "port": {
+        "side": "left",
+        "name": "USB-C"
+      }
+    },
+    "DC-DC MP1584": {
+      "name": "DC-DC MP1584",
+      "measured": false,
+      "size": [
+        22,
+        17
+      ],
+      "pcb": 1.6,
+      "rows": [
+        {
+          "at": [
+            -9.7,
+            -7.2
+          ],
+          "dir": "x",
+          "pitch": 2.54,
+          "kind": "pad",
+          "pins": [
+            {
+              "name": "IN+",
+              "type": "power",
+              "use": "输入正极",
+              "range": [
+                4.5,
+                28
+              ],
+              "must": true
+            }
+          ]
+        },
+        {
+          "at": [
+            -9.7,
+            7.2
+          ],
+          "dir": "x",
+          "pitch": 2.54,
+          "kind": "pad",
+          "pins": [
+            {
+              "name": "IN-",
+              "type": "ground",
+              "use": "输入负极",
+              "must": true
+            }
+          ]
+        },
+        {
+          "at": [
+            9.7,
+            -7.2
+          ],
+          "dir": "x",
+          "pitch": 2.54,
+          "kind": "pad",
+          "pins": [
+            {
+              "name": "OUT+",
+              "type": "power",
+              "use": "输出正极，电压由旋钮决定",
+              "source": true,
+              "maxAmps": 2,
+              "must": true
+            }
+          ]
+        },
+        {
+          "at": [
+            9.7,
+            7.2
+          ],
+          "dir": "x",
+          "pitch": 2.54,
+          "kind": "pad",
+          "pins": [
+            {
+              "name": "OUT-",
+              "type": "ground",
+              "use": "输出负极",
+              "source": true,
+              "must": true
+            }
+          ]
+        }
+      ],
+      "about": "降压模组，把较高的直流电压降成较低的，输出用板上旋钮调",
+      "common": [
+        [
+          "IN-",
+          "OUT-"
+        ]
+      ],
+      "notes": [
+        "接负载之前先通电，量着输出把旋钮调到要的电压，再接后面的模组",
+        "只能降压，输出要比输入低",
+        "有旋钮的那一边是正极（IN+、OUT+），另一边是负极；不同批次可能不一样，焊之前对着印字确认"
+      ],
+      "sources": [
+        "https://components101.com/modules/mini-mp1584-dc-dc-3a-adjustable-buck-module",
+        "https://protosupplies.com/product/mp1584-mini-adjustable-dc-dc-step-down-module/"
+      ],
+      "unsure": [
+        "IN- 和 OUT- 在模组里相通：这类降压模组通常如此，资料没有写明，用电表量一下就知道",
+        "3 A 是最大值，长时间能给多少没有查到，设计时按 2 A 以内",
+        "输入接反有没有保护没有查到，当作没有",
+        "外框 22 × 17 mm 和针脚位置：还没用卡尺量",
+        "效率按 80% 估，用来算输入电流"
+      ],
+      "flow": {
+        "in": [
+          "IN+",
+          "IN-"
+        ],
+        "out": [
+          "OUT+",
+          "OUT-"
+        ],
+        "efficiency": 0.8
+      }
+    },
+    "MOS 开关": {
+      "name": "MOS 开关",
+      "measured": false,
+      "size": [
+        34,
+        17
+      ],
+      "pcb": 1.6,
+      "rows": [
+        {
+          "at": [
+            -14.5,
+            -1.27
+          ],
+          "dir": "y",
+          "pitch": 2.54,
+          "kind": "pad",
+          "pins": [
+            {
+              "name": "SGND",
+              "type": "ground",
+              "use": "信号地，模组里已经和 VIN- 相通，共地时可以不接"
+            },
+            {
+              "name": "SIG",
+              "type": "signal",
+              "use": "控制输入，高电平导通",
+              "range": [
+                3.3,
+                20
+              ],
+              "must": true
+            }
+          ]
+        },
+        {
+          "at": [
+            14.5,
+            -6
+          ],
+          "dir": "y",
+          "pitch": 4,
+          "kind": "pad",
+          "pins": [
+            {
+              "name": "OUT-",
+              "type": "ground",
+              "use": "负载负极，被开关的那一端",
+              "source": true,
+              "apart": [
+                "VIN-",
+                "SGND"
+              ],
+              "must": true
+            },
+            {
+              "name": "OUT+",
+              "type": "power",
+              "use": "负载正极",
+              "source": true,
+              "must": true
+            },
+            {
+              "name": "VIN-",
+              "type": "ground",
+              "use": "负载电源负极",
+              "must": true
+            },
+            {
+              "name": "VIN+",
+              "type": "power",
+              "use": "负载电源正极",
+              "range": [
+                5,
+                36
+              ],
+              "must": true
+            }
+          ]
+        }
+      ],
+      "about": "用小信号开关大电流的直流负载，也能调光调速",
+      "common": [
+        [
+          "VIN-",
+          "SGND"
+        ]
+      ],
+      "notes": [
+        "开关的是负极：OUT- 不是地，接到地负载就会一直开着",
+        "SGND 和 VIN- 在模组里已经相通",
+        "用 3.3 V 信号推动时，负载电流最好在 10 A 以内",
+        "接电机、继电器、电磁阀这类负载时，要另外加续流二极管",
+        "没有反接保护"
+      ],
+      "sources": [
+        "https://protosupplies.com/product/high-power-dual-mosfet-switch-module/",
+        "https://electropeak.com/aod4184a-power-mosfet-pwm-switch"
+      ],
+      "unsure": [
+        "手上的是不是这一款（双 AOD4184，34 × 17 mm）：按外框和脚位名称推断",
+        "OUT+ 和 VIN+ 在模组里相通：没有查到明文",
+        "针脚位置：还没用卡尺量",
+        "主控开机时信号脚还没有输出，负载可能短暂动作：没有查到模组有没有下拉电阻"
+      ],
+      "flow": {
+        "in": [
+          "VIN+",
+          "VIN-"
+        ],
+        "out": [
+          "OUT+",
+          "OUT-"
+        ],
+        "volts": "same"
+      }
+    }
+  },
+  "place": [
+    {
+      "id": "ESP",
+      "module": "ESP32-C3 SuperMini",
+      "at": [
+        13.5,
+        18
+      ],
+      "rot": 0
+    },
+    {
+      "id": "降压",
+      "module": "DC-DC MP1584",
+      "at": [
+        39.5,
+        19
+      ],
+      "rot": 180,
+      "pins": {
+        "OUT+": {
+          "volts": 5
+        }
+      }
+    },
+    {
+      "id": "MOS",
+      "module": "MOS 开关",
+      "at": [
+        65,
+        44
+      ],
+      "rot": 0
+    }
+  ],
+  "exits": [
+    {
+      "id": "电源",
+      "side": "right",
+      "at": 49.5,
+      "pitch": 4,
+      "pins": [
+        {
+          "name": "-",
+          "type": "ground",
+          "source": true
+        },
+        {
+          "name": "+",
+          "type": "power",
+          "volts": 12,
+          "source": true
+        }
+      ]
+    },
+    {
+      "id": "灯带",
+      "side": "right",
+      "at": 36,
+      "pitch": 4,
+      "pins": [
+        {
+          "name": "-",
+          "type": "ground",
+          "amps": 3
+        },
+        {
+          "name": "+",
+          "type": "power",
+          "amps": 3,
+          "range": [
+            12,
+            12
+          ]
+        }
+      ]
+    }
+  ],
+  "screws": [
+    [
+      4.5,
+      4.5
+    ],
+    [
+      85.5,
+      4.5
+    ],
+    [
+      4.5,
+      65.5
+    ],
+    [
+      85.5,
+      65.5
+    ]
+  ],
+  "locators": [
+    [
+      38,
+      4.5
+    ],
+    [
+      52,
+      65.5
+    ]
+  ],
+  "nets": [
+    {
+      "id": "12V",
+      "pins": [
+        "电源.+",
+        "MOS.VIN+",
+        "降压.IN+"
+      ],
+      "wire": "20AWG",
+      "color": "red"
+    },
+    {
+      "id": "12V地",
+      "pins": [
+        "电源.-",
+        "MOS.VIN-",
+        "降压.IN-"
+      ],
+      "wire": "20AWG",
+      "color": "black"
+    },
+    {
+      "id": "5V",
+      "pins": [
+        "降压.OUT+",
+        "ESP.5V"
+      ],
+      "wire": "26AWG",
+      "color": "red"
+    },
+    {
+      "id": "5V地",
+      "pins": [
+        "降压.OUT-",
+        "ESP.GND"
+      ],
+      "wire": "26AWG",
+      "color": "black"
+    },
+    {
+      "id": "控制",
+      "pins": [
+        "ESP.10",
+        "MOS.SIG"
+      ],
+      "wire": "26AWG",
+      "color": "royalblue"
+    },
+    {
+      "id": "灯正",
+      "pins": [
+        "MOS.OUT+",
+        "灯带.+"
+      ],
+      "wire": "22AWG",
+      "color": "red"
+    },
+    {
+      "id": "灯负",
+      "pins": [
+        "MOS.OUT-",
+        "灯带.-"
+      ],
+      "wire": "22AWG",
+      "color": "black"
+    }
+  ],
+  "routes": [
+    {
+      "id": "12V",
+      "wire": "20AWG",
+      "color": "red",
+      "layer": 1,
+      "path": [
+        "电源.+",
+        [
+          83,
+          53.5
+        ],
+        "MOS.VIN+",
+        [
+          73,
+          50
+        ],
+        "降压.IN+"
+      ]
+    },
+    {
+      "id": "12V地",
+      "wire": "20AWG",
+      "color": "black",
+      "layer": 1,
+      "path": [
+        "电源.-",
+        [
+          83,
+          49.5
+        ],
+        "MOS.VIN-",
+        [
+          49.2,
+          15.7
+        ],
+        "降压.IN-"
+      ]
+    },
+    {
+      "id": "5V",
+      "wire": "26AWG",
+      "color": "red",
+      "layer": 1,
+      "path": [
+        "降压.OUT+",
+        [
+          27.1,
+          23.5
+        ],
+        [
+          6.73,
+          23.5
+        ],
+        "ESP.5V"
+      ]
+    },
+    {
+      "id": "5V地",
+      "wire": "26AWG",
+      "color": "black",
+      "layer": 2,
+      "path": [
+        "降压.OUT-",
+        [
+          25.6,
+          16
+        ],
+        [
+          16.77,
+          16
+        ],
+        "ESP.GND"
+      ]
+    },
+    {
+      "id": "控制",
+      "wire": "26AWG",
+      "color": "royalblue",
+      "layer": 1,
+      "path": [
+        "ESP.10",
+        [
+          22.43,
+          15.5
+        ],
+        [
+          25.5,
+          15.5
+        ],
+        [
+          35.5,
+          25.5
+        ],
+        [
+          35.5,
+          30.27
+        ],
+        "MOS.SIG"
+      ]
+    },
+    {
+      "id": "灯正",
+      "wire": "22AWG",
+      "color": "red",
+      "layer": 1,
+      "path": [
+        "灯带.+",
+        [
+          81.5,
+          40
+        ],
+        "MOS.OUT+"
+      ]
+    },
+    {
+      "id": "灯负",
+      "wire": "22AWG",
+      "color": "black",
+      "layer": 1,
+      "path": [
+        "灯带.-",
+        [
+          81.5,
+          36
+        ],
+        "MOS.OUT-"
+      ]
+    }
+  ],
+  "todo": [
+    "降压模组先单独通电，用电表量着把输出调到 5 V，再接 ESP",
+    "用电表确认降压模组的 IN- 和 OUT- 相通",
+    "插 USB 烧录时，先断开 12 V"
+  ]
+}

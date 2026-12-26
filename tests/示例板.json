@@ -1,0 +1,634 @@
+{
+  "schema": 1,
+  "name": "示例板",
+  "size": [
+    86,
+    62
+  ],
+  "layers": 2,
+  "settings": {},
+  "wires": {
+    "26AWG": {
+      "od": 1.5,
+      "maxAmps": 1
+    },
+    "22AWG": {
+      "od": 1.7,
+      "maxAmps": 3
+    },
+    "20AWG": {
+      "od": 1.8,
+      "maxAmps": 5
+    },
+    "18AWG": {
+      "od": 2.3,
+      "maxAmps": 8
+    }
+  },
+  "modules": {
+    "ESP32-C3 SuperMini": {
+      "name": "ESP32-C3 SuperMini",
+      "measured": false,
+      "size": [
+        22.5,
+        18
+      ],
+      "pcb": 1.6,
+      "rows": [
+        {
+          "at": [
+            -8.89,
+            7.62
+          ],
+          "dir": "x",
+          "pitch": 2.54,
+          "kind": "header",
+          "pins": [
+            {
+              "name": "5V",
+              "type": "power",
+              "volts": 5,
+              "amps": 0.5
+            },
+            {
+              "name": "GND",
+              "type": "ground",
+              "amps": 0.5
+            },
+            {
+              "name": "3V3",
+              "type": "power",
+              "volts": 3.3
+            },
+            {
+              "name": "4",
+              "type": "signal"
+            },
+            {
+              "name": "3",
+              "type": "signal"
+            },
+            {
+              "name": "2",
+              "type": "signal"
+            },
+            {
+              "name": "1",
+              "type": "signal"
+            },
+            {
+              "name": "0",
+              "type": "signal"
+            }
+          ]
+        },
+        {
+          "at": [
+            -8.89,
+            -7.62
+          ],
+          "dir": "x",
+          "pitch": 2.54,
+          "kind": "header",
+          "pins": [
+            {
+              "name": "5",
+              "type": "signal"
+            },
+            {
+              "name": "6",
+              "type": "signal"
+            },
+            {
+              "name": "7",
+              "type": "signal"
+            },
+            {
+              "name": "8",
+              "type": "signal"
+            },
+            {
+              "name": "9",
+              "type": "signal"
+            },
+            {
+              "name": "10",
+              "type": "signal"
+            },
+            {
+              "name": "20",
+              "type": "signal"
+            },
+            {
+              "name": "21",
+              "type": "signal"
+            }
+          ]
+        }
+      ]
+    },
+    "DC-DC MP1584": {
+      "name": "DC-DC MP1584",
+      "measured": false,
+      "size": [
+        22,
+        17
+      ],
+      "pcb": 1.6,
+      "rows": [
+        {
+          "at": [
+            -9.7,
+            7.2
+          ],
+          "dir": "x",
+          "pitch": 2.54,
+          "kind": "pad",
+          "pins": [
+            {
+              "name": "IN+",
+              "type": "power",
+              "volts": 12,
+              "amps": 0.3
+            }
+          ]
+        },
+        {
+          "at": [
+            -9.7,
+            -7.2
+          ],
+          "dir": "x",
+          "pitch": 2.54,
+          "kind": "pad",
+          "pins": [
+            {
+              "name": "IN-",
+              "type": "ground",
+              "amps": 0.3
+            }
+          ]
+        },
+        {
+          "at": [
+            9.7,
+            7.2
+          ],
+          "dir": "x",
+          "pitch": 2.54,
+          "kind": "pad",
+          "pins": [
+            {
+              "name": "OUT+",
+              "type": "power",
+              "volts": 5,
+              "source": true
+            }
+          ]
+        },
+        {
+          "at": [
+            9.7,
+            -7.2
+          ],
+          "dir": "x",
+          "pitch": 2.54,
+          "kind": "pad",
+          "pins": [
+            {
+              "name": "OUT-",
+              "type": "ground",
+              "source": true
+            }
+          ]
+        }
+      ]
+    },
+    "MOS 开关": {
+      "name": "MOS 开关",
+      "measured": false,
+      "size": [
+        34,
+        17
+      ],
+      "pcb": 1.6,
+      "rows": [
+        {
+          "at": [
+            -14.5,
+            -1.27
+          ],
+          "dir": "y",
+          "pitch": 2.54,
+          "kind": "pad",
+          "pins": [
+            {
+              "name": "SGND",
+              "type": "ground"
+            },
+            {
+              "name": "SIG",
+              "type": "signal"
+            }
+          ]
+        },
+        {
+          "at": [
+            14.5,
+            -6
+          ],
+          "dir": "y",
+          "pitch": 4,
+          "kind": "pad",
+          "pins": [
+            {
+              "name": "OUT-",
+              "type": "ground",
+              "source": true
+            },
+            {
+              "name": "OUT+",
+              "type": "power",
+              "volts": 12,
+              "source": true
+            },
+            {
+              "name": "VIN-",
+              "type": "ground",
+              "amps": 3
+            },
+            {
+              "name": "VIN+",
+              "type": "power",
+              "volts": 12,
+              "amps": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "place": [
+    {
+      "id": "ESP",
+      "module": "ESP32-C3 SuperMini",
+      "at": [
+        11.25,
+        40
+      ],
+      "rot": 0
+    },
+    {
+      "id": "DCDC",
+      "module": "DC-DC MP1584",
+      "at": [
+        24,
+        14
+      ],
+      "rot": 0
+    },
+    {
+      "id": "MOS",
+      "module": "MOS 开关",
+      "at": [
+        60,
+        35
+      ],
+      "rot": 0
+    }
+  ],
+  "exits": [
+    {
+      "id": "电源",
+      "side": "right",
+      "at": 46,
+      "pitch": 4,
+      "pins": [
+        {
+          "name": "-",
+          "type": "ground",
+          "source": true
+        },
+        {
+          "name": "+",
+          "type": "power",
+          "volts": 12,
+          "source": true
+        }
+      ]
+    },
+    {
+      "id": "负载",
+      "side": "right",
+      "at": 29,
+      "pitch": 4,
+      "pins": [
+        {
+          "name": "-",
+          "type": "ground",
+          "amps": 3
+        },
+        {
+          "name": "+",
+          "type": "power",
+          "volts": 12,
+          "amps": 3
+        }
+      ]
+    }
+  ],
+  "screws": [
+    [
+      4.5,
+      4.5
+    ],
+    [
+      81.5,
+      4.5
+    ],
+    [
+      4.5,
+      57.5
+    ],
+    [
+      81.5,
+      57.5
+    ]
+  ],
+  "locators": [
+    [
+      40,
+      57
+    ],
+    [
+      62,
+      5
+    ]
+  ],
+  "routes": [
+    {
+      "id": "12V+",
+      "wire": "20AWG",
+      "color": "red",
+      "layer": 1,
+      "path": [
+        "电源.+",
+        [
+          74.5,
+          50
+        ],
+        "MOS.VIN+",
+        [
+          41,
+          41
+        ],
+        [
+          38,
+          38
+        ],
+        [
+          38,
+          30
+        ],
+        [
+          35,
+          27
+        ],
+        [
+          16.3,
+          27
+        ],
+        [
+          14.3,
+          25
+        ],
+        "DCDC.IN+"
+      ]
+    },
+    {
+      "id": "12V-",
+      "wire": "20AWG",
+      "color": "black",
+      "layer": 1,
+      "path": [
+        "电源.-",
+        [
+          78.5,
+          46
+        ],
+        [
+          78.5,
+          37
+        ],
+        "MOS.VIN-",
+        [
+          54,
+          37
+        ],
+        [
+          52,
+          35
+        ],
+        [
+          52,
+          16
+        ],
+        [
+          50,
+          14
+        ],
+        [
+          16.3,
+          14
+        ],
+        [
+          14.3,
+          12
+        ],
+        "DCDC.IN-"
+      ]
+    },
+    {
+      "id": "负载+",
+      "wire": "20AWG",
+      "color": "orange",
+      "layer": 1,
+      "path": [
+        "MOS.OUT+",
+        "负载.+"
+      ]
+    },
+    {
+      "id": "负载-",
+      "wire": "20AWG",
+      "color": "gray",
+      "layer": 1,
+      "path": [
+        "MOS.OUT-",
+        "负载.-"
+      ]
+    },
+    {
+      "id": "5V",
+      "wire": "26AWG",
+      "color": "crimson",
+      "layer": 2,
+      "path": [
+        "DCDC.OUT+",
+        [
+          33.7,
+          29.3
+        ],
+        [
+          26,
+          37
+        ],
+        [
+          4.36,
+          37
+        ],
+        [
+          2.36,
+          39
+        ],
+        "ESP.5V"
+      ]
+    },
+    {
+      "id": "GND",
+      "wire": "26AWG",
+      "color": "dimgray",
+      "layer": 2,
+      "path": [
+        "DCDC.OUT-",
+        [
+          43.5,
+          6.8
+        ],
+        [
+          45.5,
+          8.8
+        ],
+        "MOS.SGND",
+        [
+          41.27,
+          33.73
+        ],
+        [
+          35.5,
+          39.5
+        ],
+        [
+          7.4,
+          39.5
+        ],
+        [
+          4.9,
+          42
+        ],
+        "ESP.GND"
+      ]
+    },
+    {
+      "id": "开关信号",
+      "wire": "26AWG",
+      "color": "royalblue",
+      "layer": 2,
+      "path": [
+        "ESP.4",
+        [
+          9.98,
+          43.5
+        ],
+        [
+          11.48,
+          42
+        ],
+        [
+          37,
+          42
+        ],
+        [
+          42.73,
+          36.27
+        ],
+        "MOS.SIG"
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "id": "12V+",
+      "pins": [
+        "电源.+",
+        "MOS.VIN+",
+        "DCDC.IN+"
+      ],
+      "wire": "20AWG",
+      "color": "red",
+      "fixed": true
+    },
+    {
+      "id": "12V-",
+      "pins": [
+        "电源.-",
+        "MOS.VIN-",
+        "DCDC.IN-"
+      ],
+      "wire": "20AWG",
+      "color": "black",
+      "fixed": true
+    },
+    {
+      "id": "负载+",
+      "pins": [
+        "MOS.OUT+",
+        "负载.+"
+      ],
+      "wire": "20AWG",
+      "color": "orange",
+      "fixed": true
+    },
+    {
+      "id": "负载-",
+      "pins": [
+        "MOS.OUT-",
+        "负载.-"
+      ],
+      "wire": "20AWG",
+      "color": "gray",
+      "fixed": true
+    },
+    {
+      "id": "5V",
+      "pins": [
+        "DCDC.OUT+",
+        "ESP.5V"
+      ],
+      "wire": "26AWG",
+      "color": "crimson",
+      "fixed": true
+    },
+    {
+      "id": "GND",
+      "pins": [
+        "DCDC.OUT-",
+        "MOS.SGND",
+        "ESP.GND"
+      ],
+      "wire": "26AWG",
+      "color": "dimgray",
+      "fixed": true
+    },
+    {
+      "id": "开关信号",
+      "pins": [
+        "ESP.4",
+        "MOS.SIG"
+      ],
+      "wire": "26AWG",
+      "color": "royalblue",
+      "fixed": true
+    }
+  ]
+}
